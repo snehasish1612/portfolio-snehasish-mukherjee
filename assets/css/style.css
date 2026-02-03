@@ -1,0 +1,1007 @@
+/* ------------------------------------------------------
+   GLOBAL STYLE
+------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #ffffff;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --purple: #6C4AB6;
+    --purple-dark: #5A3AA2;
+    --soft-glass: rgba(255, 255, 255, 0.55);
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+
+/* ------------------------------------------------------
+   REUSABLE
+------------------------------------------------------- */
+
+.section {
+    padding: 90px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--purple-dark);
+    letter-spacing: 1px;
+}
+
+.text-purple {
+    color: var(--purple-dark);
+}
+
+/* Soft glass card */
+.glass-card {
+    background: var(--soft-glass);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 22px;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 25px rgba(108, 74, 182, 0.25);
+}
+
+/* Purple Button */
+.btn-purple {
+    background: var(--purple);
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-purple:hover {
+    background: var(--purple-dark);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(108, 74, 182, 0.4);
+}
+
+/* Outline Purple Button */
+.btn-outline-purple {
+    border: 2px solid var(--purple);
+    color: var(--purple);
+    border-radius: 10px;
+    padding: 8px 20px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-outline-purple:hover {
+    background: var(--purple);
+    color: white !important;
+    transform: translateY(-3px);
+}
+
+/* ------------------------------------------------------
+   NAVBAR
+------------------------------------------------------- */
+
+.navbar {
+    background: transparent !important;
+    transition: 0.3s ease;
+    backdrop-filter: blur(0px);
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--purple-dark) !important;
+}
+
+.navbar-brand:hover {
+    color: var(--purple) !important;
+}
+
+
+.nav-link {
+    font-weight: 500;
+    margin-left: 15px;
+}
+
+.nav-link:hover {
+    color: var(--purple-dark) !important;
+}
+
+.active-link {
+    color: var(--purple-dark) !important;
+    font-weight: 600;
+}
+
+
+/* Make navbar transparent during scroll in light mode */
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+body.dark-mode .navbar.scrolled {
+    background: rgba(20, 20, 30, 0.6) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ------------------------------------------------------
+   HERO — LEFT PHOTO & RIGHT TEXT
+------------------------------------------------------- */
+
+.hero-section {
+    padding-top: 130px;
+    padding-bottom: 80px;
+}
+
+.profile-image-wrapper {
+    width: 260px;
+    height: 260px;
+    margin: auto;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, var(--purple), #8b6fe0);
+    box-shadow: 0 0 25px rgba(108, 74, 182, 0.4);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    transition: transform 0.45s ease;
+}
+.profile-image-wrapper:hover .profile-img {
+    transform: scale(1.05);
+}
+
+/* --------------------------------------
+   PERSONAL INFO GRID (MODERN DESIGN)
+--------------------------------------- */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    transition: 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(108, 74, 182, 0.25);
+}
+
+.info-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--purple-dark);
+    opacity: 0.9;
+}
+
+.info-value {
+    font-size: 17px;
+    font-weight: 500;
+    margin-top: 4px;
+    color: #333;
+}
+
+.about-collapsible {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.45s ease;
+}
+
+/* Prevent leftover white fade bar */
+.about-inner {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.about-toggle {
+    cursor: pointer;
+    user-select: none;
+}
+
+#about-arrow {
+    font-size: 20px;
+    margin-left: 8px;
+    transition: transform 0.4s ease;
+}
+
+
+
+
+/* Dark Mode Fix */
+body.dark-mode .info-item {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 3px 15px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .info-value {
+    color: #eee;
+}
+
+
+/* ------------------------------------------------------
+   SKILLS SECTION (GRID + ICONS)
+------------------------------------------------------- */
+
+.skill-heading {
+    color: var(--purple-dark);
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-top: 30px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+    gap: 12px !important;
+    margin-top: 15px;
+}
+
+.skill-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    padding: 12px !important;
+    font-size: 14px !important;
+}
+
+.skill-card i {
+    font-size: 22px !important;
+}
+
+
+
+/* ------------------------------------------------------
+   PROJECTS
+------------------------------------------------------- */
+
+/* PREMIUM PROJECT CARD */
+.project-card-pro {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: 0.35s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card-pro:hover {
+    transform: translateY(-6px);
+    border-color: rgba(147, 87, 255, 0.6);
+}
+
+/* BANNER IMAGE */
+.project-banner {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.45s ease;  
+}
+.project-card-pro:hover .project-banner {
+    transform: scale(1.08);             /* zoom in */
+}
+
+/* CARD BODY */
+.project-content {
+    padding: 18px;
+    flex-grow: 1;
+}
+
+/* TECH BADGES */
+.badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.badge-tech {
+    background: #4a37ff20;
+    color: #c5b7ff;
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 50px;
+    border: 1px solid #6e56ff40;
+}
+
+/* TITLE & TEXT */
+.project-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ecebff;
+    margin-top: 10px;
+}
+
+.project-desc {
+    font-size: 13px;
+    color: #d2d2e0;
+    margin-top: 6px;
+    line-height: 1.55;
+}
+
+/* FOOTER */
+.project-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-demo {
+    color: #a88cff;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-demo:hover {
+    color: #d2b8ff;          /* brighter purple */
+    text-shadow: 0 0 8px rgba(170, 128, 255, 0.8);
+    transform: translateX(3px);  /* soft slide */
+}
+
+.btn-github {
+    color: #ddd;
+    font-size: 20px;
+    transition: 0.3s ease;
+}
+
+.btn-github:hover {
+    color: #ffffff;         /* pure white */
+    transform: scale(1.18); /* premium scale */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* -----------------------------------------------------
+   LIGHT MODE STYLING FOR PROJECT CARDS
+------------------------------------------------------ */
+.light-mode .project-card-pro {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.light-mode .project-title {
+    color: #222;
+}
+
+.light-mode .project-desc {
+    color: #444;
+}
+
+.light-mode .badge-tech {
+    background: rgba(80, 60, 255, 0.08);
+    color: #4a36cc;
+    border: 1px solid rgba(80, 60, 255, 0.25);
+}
+
+.light-mode .project-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light-mode .btn-demo {
+    color: #5b31ff;
+}
+
+.light-mode .btn-demo:hover {
+    color: #7a44ff;
+    text-shadow: 0 0 6px rgba(100, 60, 255, 0.4);
+}
+
+.light-mode .btn-github {
+    color: #333;
+}
+
+.light-mode .btn-github:hover {
+    color: #000;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Image darkening for light mode — improves visibility */
+.light-mode .project-banner {
+    filter: brightness(0.92);
+}
+
+
+/* ------------------------------------------------------
+   INTERNSHIPS
+------------------------------------------------------- */
+
+.intern-card h4 {
+    color: var(--purple-dark);
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------
+   EXTRA CURRICULAR GRID
+------------------------------------------------------- */
+
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.activity {
+    padding: 20px;
+    font-size: 17px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ------------------------------------------------------
+   ACADEMICS
+------------------------------------------------------- */
+
+.academic-block {
+    padding: 25px;
+}
+
+.academic-logo {
+    width: 90px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px var(--shadow);
+}
+
+.sgpa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.sgpa-card {
+    text-align: center;
+    padding: 18px 10px;
+    font-size: 18px;
+    color: #444;
+    font-weight: 500;
+}
+
+.sgpa-card span {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--purple-dark);
+}
+
+/* ------------------------------------------------------
+   CODING PROFILES
+------------------------------------------------------- */
+
+.coding-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.coding-card {
+    text-align: center;
+    padding: 25px;
+    width: 200px;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.coding-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.gfg-icon {
+    width: 48px;
+    margin-bottom: 10px;
+}
+
+/* ------------------------------------------------------
+   CONTACT SECTION (SOCIAL ICON GRID)
+------------------------------------------------------- */
+
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.contact-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    padding: 12px;
+    display: flex;
+    background: var(--soft-glass);
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease;
+}
+
+.contact-icon img {
+    width: 32px;
+    height: 32px;
+}
+
+.contact-icon:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 20px rgba(108, 74, 182, 0.4);
+}
+
+/* Clean coding profile cards */
+.coding-clean {
+    text-decoration: none !important;
+    color: var(--purple-dark) !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.coding-clean:hover {
+    color: var(--purple) !important;
+    transform: translateY(-6px);
+}
+
+.coding-clean span {
+    text-decoration: none !important;
+}
+
+#coding-contact .coding-grid,
+#coding-contact .contact-grid {
+    justify-content: center;
+}
+
+/* ------------------------------------------------------
+   FOOTER
+------------------------------------------------------- */
+
+.footer {
+    padding: 18px;
+    background: #f3f0ff;
+    color: #444;
+    font-weight: 500;
+    margin-top: 40px;
+}
+
+/* --------------------------
+   THEME TOGGLE BUTTON
+--------------------------- */
+.theme-toggle-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--purple);
+    background: rgba(161, 119, 255, 0.12);
+    color: var(--purple);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow Pulse */
+.theme-toggle-btn::before {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    background: rgba(161, 119, 255, 0.3);
+    border-radius: 50%;
+    transform: scale(0);
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.theme-toggle-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 14px rgba(161, 119, 255, 0.4);
+}
+
+.theme-toggle-btn:active::before {
+    transform: scale(1.8);
+    opacity: 1;
+}
+
+
+
+
+/* --------------------------
+   DARK MODE THEME
+--------------------------- */
+
+body.dark-mode {
+    background: #0f0f16;
+    color: #ececec;
+}
+
+/* Glass card in dark mode */
+body.dark-mode .glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #e2dfff;
+}
+
+/* Navbar */
+body.dark-mode .navbar {
+    background: rgba(20, 20, 30, 0.8) !important;
+}
+
+body.dark-mode .nav-link {
+    color: #ddd !important;
+}
+
+body.dark-mode .nav-link:hover {
+    color: var(--purple) !important;
+}
+
+body.dark-mode .active-link {
+    color: #c9afff !important; /* soft purple visible on dark */
+    font-weight: 600;
+}
+
+body.dark-mode .navbar-toggler .navbar-toggler-icon {
+    filter: invert(1);
+    
+}
+
+body.dark-mode .sgpa-card span {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--soft-glass);
+}
+
+
+/* Section backgrounds */
+body.dark-mode .bg-light {
+    background: #151520 !important;
+}
+
+body.dark-mode .section-title {
+    color: #c9afff;
+}
+
+/* Buttons */
+body.dark-mode .btn-purple {
+    background: #8e6bf0;
+}
+
+body.dark-mode .btn-outline-purple {
+    border-color: #b697ff;
+    color: #d8c8ff;
+}
+
+body.dark-mode .btn-outline-purple:hover {
+    background: #8e6bf0;
+    color: white !important;
+}
+
+/* Contact icons */
+body.dark-mode .contact-icon {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .footer {
+    background: #14141d;
+    color: #aaa;
+}
+
+body.dark-mode .profile-img{
+    border: 4px solid #1b1b27;
+}
+
+/* --------------------------
+    LIGHT MODE THEME (FULL)
+--------------------------- */
+
+body.light-mode {
+    background: #ffffff;
+    color: #333;
+}
+
+/* Section Titles */
+body.light-mode .section-title {
+    color: var(--purple-dark);
+}
+
+/* Navbar */
+body.light-mode .navbar {
+    background: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(12px);
+}
+
+body.light-mode .nav-link {
+    color: #444 !important;
+}
+body.light-mode .nav-link:hover {
+    color: #5d18e6 !important;
+}
+body.light-mode .active-link {
+    color: #9969fa !important; /* soft purple visible on dark */
+    font-weight: 600;
+}
+
+/* Cards */
+body.light-mode .glass-card {
+    background: rgba(255, 255, 255, 0.65);
+    border-color: rgba(0, 0, 0, 0.15);
+    color: #333;
+}
+
+/* Hero info grid values */
+body.light-mode .info-value {
+    color: #333;
+}
+
+/* Footer */
+body.light-mode .footer {
+    background: #f3f0ff;
+    color: #444;
+}
+
+/* Contact Icons */
+body.light-mode .contact-icon {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+
+/* ------------------------------------------------------
+   RESPONSIVENESS
+------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        text-align: center;
+        padding-top: 150px;
+    }
+
+    .profile-image-wrapper {
+        width: 200px;
+        height: 200px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+}
+
+
+
+
+/* ------------------------------------------------------
+   FULL RESPONSIVE FIX (ALL DEVICES)
+------------------------------------------------------- */
+
+/* 📱 MOBILE (max 576px) */
+@media (max-width: 576px) {
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .hero-section {
+        padding-top: 120px !important;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+
+    .profile-image-wrapper {
+        width: 160px;
+        height: 160px;
+    }
+
+    h1 {
+        font-size: 26px !important;
+        line-height: 34px;
+    }
+
+    h4 {
+        font-size: 18px !important;
+    }
+
+    /* Navbar */
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 10px 0;
+    }
+
+    /* About Info Grid */
+    .info-grid {
+        grid-template-columns: 1fr !important;
+        padding: 15px !important;
+        gap: 15px;
+    }
+
+    /* Skills */
+    .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .skill-card i {
+        font-size: 26px;
+    }
+
+    /* Project Banners */
+    .project-banner {
+        height: 150px !important;
+    }
+
+    .project-title {
+        font-size: 16px;
+    }
+
+    /* Project Card Padding */
+    .project-content {
+        padding: 14px !important;
+    }
+
+    /* Internships & Activities */
+    .activities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Academics */
+    .sgpa-grid {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important;
+    }
+
+    .academic-logo {
+        width: 70px !important;
+    }
+
+    /* Contact Icons */
+    .contact-grid {
+        gap: 15px !important;
+    }
+
+    .contact-icon {
+        width: 55px;
+        height: 55px;
+        padding: 10px;
+    }
+
+    .contact-icon img {
+        width: 24px !important;
+    }
+
+    /* Coding Cards */
+    .coding-card {
+        width: 150px !important;
+        padding: 18px !important;
+    }
+
+    .coding-icon {
+        font-size: 35px;
+    }
+}
+
+/* 📱📲 MOBILE LARGE + SMALL TABLET (max 768px) */
+@media (max-width: 768px) {
+
+    .hero-section .row {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .project-banner {
+        height: 160px;
+    }
+
+    .projects .col-md-4 {
+        margin-bottom: 20px;
+    }
+
+    .coding-grid,
+    .contact-grid {
+        justify-content: center !important;
+        gap: 20px;
+    }
+}
+
+/* 💻 TABLET (max 992px) */
+@media (max-width: 992px) {
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .hero-section {
+        padding-top: 140px;
+    }
+
+    .project-banner {
+        height: 170px;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+}
+
+/* 🖥 DESKTOP MID (max 1200px) */
+@media (max-width: 1200px) {
+    .project-banner {
+        height: 180px;
+    }
+}
+
+
+
+@media (max-width: 576px) {
+
+    .hero-section .btn {
+        width: 100% !important;
+        margin-bottom: 12px;
+    }
+
+    .btn-outline-purple {
+        display: block;
+        margin-top: 5px;
+    }
+}
+
+@media(max-width:576px){
+    .info-grid{
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+@media (max-width: 576px) {
+    .intern-card .btn {
+        width: 100% !important;
+        margin-bottom: 8px;
+    }
+}
+
+
+
