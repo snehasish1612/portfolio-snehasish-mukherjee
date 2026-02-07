@@ -148,4 +148,19 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("typing-desc").textContent =
         "Passionate about building robust and scalable Java-based backend systems and modern responsive frontend applications.";
 
+
+    // Show/hide button on scroll
+    window.onscroll = function () {
+        let btn = document.getElementById("backToTopBtn");
+        if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+            btn.style.display = "block";
+        } else {
+            btn.style.display = "none";
+        }
+    };
+
+    // Smooth scroll to top
+    document.getElementById("backToTopBtn").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 });
